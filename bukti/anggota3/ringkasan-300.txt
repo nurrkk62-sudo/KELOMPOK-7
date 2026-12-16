@@ -1,0 +1,4 @@
+Total baris: 300
+Health 200: 300
+Login 200:  300
+Gagal/non-200: 0

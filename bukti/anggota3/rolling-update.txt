@@ -1,0 +1,16 @@
+ID             NAME                    IMAGE                                 NODE                DESIRED STATE   CURRENT STATE                 ERROR                         PORTS
+nxmyg7uks4hw   tiket_tiket_app.1       10.149.68.164:5000/tiket-bioskop:v1   worker-swarm        Running         Running 21 seconds ago                                      
+k3gk1814apkz    \_ tiket_tiket_app.1   10.149.68.164:5000/tiket-bioskop:v1   Nur-rahma-karyadi   Shutdown        Shutdown 7 seconds ago                                      
+ljbrnqzxrzbt    \_ tiket_tiket_app.1   10.149.68.164:5000/tiket-bioskop:v1   worker-swarm        Shutdown        Shutdown 5 minutes ago                                      
+rl6x01dokb2k    \_ tiket_tiket_app.1   10.149.68.164:5000/tiket-bioskop:v1   Nur-rahma-karyadi   Shutdown        Shutdown 19 minutes ago                                     
+jma3b0p0lbmc    \_ tiket_tiket_app.1   10.149.68.164:5000/tiket-bioskop:v1   worker-swarm        Shutdown        Shutdown 43 minutes ago                                     
+t6g1p25apgdr   tiket_tiket_app.2       10.149.68.164:5000/tiket-bioskop:v1   worker-swarm        Running         Running about a minute ago                                  
+kt7k8orjehms    \_ tiket_tiket_app.2   10.149.68.164:5000/tiket-bioskop:v1   Nur-rahma-karyadi   Shutdown        Shutdown about a minute ago                                 
+p0gz9lpp9v69    \_ tiket_tiket_app.2   10.149.68.164:5000/tiket-bioskop:v1   worker-swarm        Shutdown        Shutdown 32 minutes ago                                     
+m342k64entf2    \_ tiket_tiket_app.2   10.149.68.164:5000/tiket-bioskop:v1   worker-swarm        Shutdown        Shutdown 26 minutes ago                                     
+nor43u1brgax    \_ tiket_tiket_app.2   10.149.68.164:5000/tiket-bioskop:v1   worker-swarm        Shutdown        Failed 32 minutes ago         "task: non-zero exit (1)"     
+rd1ouzqbqn9b   tiket_tiket_app.3       10.149.68.164:5000/tiket-bioskop:v1   Nur-rahma-karyadi   Running         Running about a minute ago                                  
+wq9ul82y78sv    \_ tiket_tiket_app.3   10.149.68.164:5000/tiket-bioskop:v1   worker-swarm        Shutdown        Shutdown 49 seconds ago                                     
+vqtj537y0gp6    \_ tiket_tiket_app.3   10.149.68.164:5000/tiket-bioskop:v1   Nur-rahma-karyadi   Shutdown        Failed 3 minutes ago          "task: non-zero exit (137)"   
+x6jvmrovj1h3    \_ tiket_tiket_app.3   10.149.68.164:5000/tiket-bioskop:v1   worker-swarm        Shutdown        Shutdown 5 minutes ago                                      
+c3y6x8q3ofgm    \_ tiket_tiket_app.3   10.149.68.164:5000/tiket-bioskop:v1   worker-swarm        Shutdown        Shutdown 44 minutes ago                                     

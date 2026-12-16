@@ -1,0 +1,10 @@
+CONTAINER ID   NAME                                          CPU %     MEM USAGE / LIMIT    MEM %     NET I/O          BLOCK I/O         PIDS
+bf848e53b6b2   tiket_tiket_app.3.vqtj537y0gp6fqjzffjlb0xp8   0.00%     19.3MiB / 256MiB     7.54%     100kB / 310kB    0B / 0B           11
+2cdf4ba0b28e   tiket_tiket_app.1.k3gk1814apkz5xd0mahfmnj8s   0.00%     20.09MiB / 256MiB    7.85%     99.6kB / 333kB   16.4kB / 0B       11
+e9d6f7f69cc3   tiket_tiket_app.2.kt7k8orjehms5sxzpqqn2vv97   0.00%     20.28MiB / 256MiB    7.92%     104kB / 357kB    4.1kB / 0B        11
+a83018fdef3c   web_toko                                      0.00%     7.113MiB / 128MiB    5.56%     16.8kB / 126B    4.85MB / 4.1kB    5
+50c3f9f344cc   uptime-kuma                                   2.47%     168.2MiB / 256MiB    65.70%    41.6kB / 185kB   131MB / 33.8MB    19
+6a4850ec6572   portainer                                     0.00%     42.63MiB / 2.92GiB   1.43%     232kB / 9.75kB   78.3MB / 2.92MB   7
+0386c6de623f   office-web                                    0.00%     5.801MiB / 2.92GiB   0.19%     17kB / 126B      2.51MB / 4.1kB    5
+8603fbdc7f13   office-app                                    0.00%     13.91MiB / 2.92GiB   0.47%     17.1kB / 126B    17.5MB / 0B       3
+14356e442ea7   rustfs-storage                                0.81%     86.41MiB / 2.92GiB   2.89%     163kB / 70.9kB   136MB / 725kB     25
