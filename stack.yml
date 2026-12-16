@@ -11,8 +11,8 @@ services:
       AWS_ENDPOINT: http://10.149.68.164:9000
       AWS_DEFAULT_REGION: us-east-1
       AWS_BUCKET: tiket-nota
-      AWS_ACCESS_KEY_ID: kelompok7
-      AWS_SECRET_ACCESS_KEY: kelompok7
+      AWS_ACCESS_KEY_ID: rustfs_admin
+      AWS_SECRET_ACCESS_KEY: rustfs_secret_key
       AWS_USE_PATH_STYLE_ENDPOINT: "true"
     networks:
       - tiket-net
@@ -38,8 +38,8 @@ services:
       AWS_ENDPOINT: http://10.149.68.164:9000
       AWS_DEFAULT_REGION: us-east-1
       AWS_BUCKET: tiket-nota
-      AWS_ACCESS_KEY_ID: kelompok7
-      AWS_SECRET_ACCESS_KEY: kelompok7
+      AWS_ACCESS_KEY_ID: rustfs_admin
+      AWS_SECRET_ACCESS_KEY: rustfs_secret_key
       AWS_USE_PATH_STYLE_ENDPOINT: "true"
       DATA_DIR: /app/data-app
       SESSION_SECRET: bioskop-layar-mas-secret
