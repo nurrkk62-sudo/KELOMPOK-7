@@ -1,0 +1,85 @@
+version: "3.8"
+
+services:
+  init-bucket:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: ["sh", "/app/init-bucket.sh"]
+    environment:
+      AWS_ENDPOINT: http://rustfs-storage:9000
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_BUCKET: tiket-nota
+      AWS_ACCESS_KEY_ID: kelompok7
+      AWS_SECRET_ACCESS_KEY: kelompok7
+      AWS_USE_PATH_STYLE_ENDPOINT: "true"
+    networks:
+      - tiket-net
+    deploy:
+      placement:
+        constraints:
+          - node.labels.role == storage
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+
+  tiket_app:
+    image: 10.149.68.164:5000/tiket-bioskop:v1
+    ports:
+      - target: 3001
+        published: 3011
+        protocol: tcp
+        mode: ingress
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: 3001
+      AWS_ENDPOINT: http://rustfs-storage:9000
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_BUCKET: tiket-nota
+      AWS_ACCESS_KEY_ID: kelompok7
+      AWS_SECRET_ACCESS_KEY: kelompok7
+      AWS_USE_PATH_STYLE_ENDPOINT: "true"
+      DATA_DIR: /app/data-app
+      SESSION_SECRET: bioskop-layar-mas-secret
+    secrets:
+      - rustfs_access
+      - rustfs_secret
+    volumes:
+      - app_data:/app/data-app
+    networks:
+      - tiket-net
+    deploy:
+      replicas: 3
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+        reservations:
+          cpus: "0.10"
+          memory: 64M
+      update_config:
+        parallelism: 1
+        delay: 5s
+        order: start-first
+        failure_action: rollback
+      rollback_config:
+        parallelism: 1
+        delay: 5s
+      restart_policy:
+        condition: any
+        delay: 5s
+
+secrets:
+  rustfs_access:
+    external: true
+  rustfs_secret:
+    external: true
+
+volumes:
+  app_data:
+
+networks:
+  tiket-net:
+    external: true
+    attachable: true
