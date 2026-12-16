@@ -1,2 +1,3 @@
 ID                            HOSTNAME            STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
-xoru5x4z3y89bhmc93d9tz9yq *   Nur-rahma-karyadi   Ready     Active         Leader           29.9.3
+yhwiuqzk73lzacbh7kmi1t2hp *   Nur-rahma-karyadi   Ready     Active         Leader           29.9.3
+vqrrtpl4k3qllcmlk94dutuda     worker-swarm        Ready     Active                          29.9.3
