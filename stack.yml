@@ -26,6 +26,7 @@ services:
 
   tiket_app:
     image: 10.149.68.164:5000/tiket-bioskop:v1
+    user: "0:0"
     ports:
       - target: 3001
         published: 3011
