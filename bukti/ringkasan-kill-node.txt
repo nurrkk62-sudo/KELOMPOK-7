@@ -1,0 +1,34 @@
+Total baris : 1092
+Sukses (OK) : 1078
+Non-OK/Fail : 14
+Avg latensi : 2.45 ms
+Distribusi replika:
+  - 9b5d3bf8bc58 : 149 req
+  - b3b556d7761f : 152 req
+  - 138fcc4662bf : 100 req
+  - 8c03fdd1c1dc : 37 req
+  - ca8c4b3fadc6 : 353 req
+  - 2e74c60c42c3 : 150 req
+  - ee56452eff19 : 100 req
+  - df00c924fa47 : 37 req
+--- Baris sekitar kegagalan pertama s.d. terakhir ---
+625: OK 0.001711 {"status":"ok","replika":"138fcc4662bf"}
+626: OK 0.001339 {"status":"ok","replika":"ca8c4b3fadc6"}
+627: OK 0.001433 {"status":"ok","replika":"ee56452eff19"}
+628: ERR 16:33:17 http://192.168.1.28:3001/health 000 0.000398 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 0 ms: Connection refused
+629: ERR 16:33:17 http://192.168.1.28:3001/health 000 0.000342 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 0 ms: Connection refused
+630: ERR 16:33:17 http://192.168.1.28:3001/health 000 0.000367 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 0 ms: Connection refused
+631: ERR 16:33:17 http://192.168.1.28:3001/health 000 0.000312 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 0 ms: Connection refused
+632: ERR 16:33:17 http://192.168.1.28:3001/health 000 0.000300 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 0 ms: Connection refused
+633: ERR 16:33:17 http://192.168.1.28:3001/health 000 0.000387 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 0 ms: Connection refused
+634: ERR 16:33:18 http://192.168.1.28:3001/health 000 1.013090 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 1012 ms: Connection refused
+635: ERR 16:33:20 http://192.168.1.28:3001/health 000 1.001874 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 1001 ms: Connection refused
+636: ERR 16:33:21 http://192.168.1.28:3001/health 000 1.001823 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 1001 ms: Connection refused
+637: ERR 16:33:21 http://192.168.1.28:3001/health 000 0.000123 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 0 ms: Connection refused
+638: ERR 16:33:22 http://192.168.1.28:3001/health 000 1.025591 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 1025 ms: Connection refused
+639: ERR 16:33:23 http://192.168.1.28:3001/health 000 1.003541 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 1003 ms: Connection refused
+640: ERR 16:33:24 http://192.168.1.28:3001/health 000 1.012091 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 1011 ms: Connection refused
+641: ERR 16:33:25 http://192.168.1.28:3001/health 000 1.030178 curl: (7) Failed to connect to 192.168.1.28 port 3001 after 1030 ms: Connection refused
+642: OK 1.008672 {"status":"ok","replika":"b3b556d7761f"}
+643: OK 0.001324 {"status":"ok","replika":"b3b556d7761f"}
+644: OK 0.002695 {"status":"ok","replika":"2e74c60c42c3"}

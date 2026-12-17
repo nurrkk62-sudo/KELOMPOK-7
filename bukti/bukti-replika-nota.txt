@@ -1,0 +1,35 @@
+Total objek nota/ terbaca: 585
+Jumlah hostname replika unik: 13
+- replika=2e41811762ed | jumlah=140
+    contoh: nota/TKT-1797519112122-71bd97.json | pelanggan=Stress-009 | kursi=- | waktu=2026-12-17T14:51:52.122Z
+    contoh: nota/TKT-1797519112027-e57f33.json | pelanggan=Stress-003 | kursi=- | waktu=2026-12-17T14:51:52.027Z
+- replika=d2667f48f493 | jumlah=130
+    contoh: nota/TKT-1797519112134-9172c4.json | pelanggan=Stress-011 | kursi=- | waktu=2026-12-17T14:51:52.134Z
+    contoh: nota/TKT-1797519111984-4d1469.json | pelanggan=Stress-004 | kursi=- | waktu=2026-12-17T14:51:51.984Z
+- replika=db4c239e70c0 | jumlah=104
+    contoh: nota/TKT-1797519220232-affa36.json | pelanggan=Stress-015 | kursi=- | waktu=2026-12-17T14:53:40.232Z
+    contoh: nota/TKT-1797519220219-ad6447.json | pelanggan=Stress-012 | kursi=- | waktu=2026-12-17T14:53:40.219Z
+- replika=671dcf9ddfd3 | jumlah=103
+    contoh: nota/TKT-1797519220104-0f9ce7.json | pelanggan=Stress-002 | kursi=- | waktu=2026-12-17T14:53:40.104Z
+    contoh: nota/TKT-1797519220269-b438d2.json | pelanggan=Stress-032 | kursi=- | waktu=2026-12-17T14:53:40.269Z
+- replika=9f6c9f337d9e | jumlah=93
+    contoh: nota/TKT-1797519220272-be3f11.json | pelanggan=Stress-019 | kursi=- | waktu=2026-12-17T14:53:40.272Z
+    contoh: nota/TKT-1797519220263-ef0a52.json | pelanggan=Stress-016 | kursi=- | waktu=2026-12-17T14:53:40.263Z
+- replika=849707bb6039 | jumlah=6
+    contoh: nota/TKT-1797519112156-a25df3.json | pelanggan=Stress-013 | kursi=- | waktu=2026-12-17T14:51:52.157Z
+    contoh: nota/TKT-1797519112135-c200dd.json | pelanggan=Stress-002 | kursi=- | waktu=2026-12-17T14:51:52.135Z
+- replika=a165df4c4364 | jumlah=3
+    contoh: nota/TKT-1797532361152-9ba0b1.json | pelanggan=LockTest-J18-01 | kursi=J18 | waktu=2026-12-17T18:32:41.152Z
+    contoh: nota/TKT-1797532360921-5546e0.json | pelanggan=LockTest-J19-01 | kursi=J19 | waktu=2026-12-17T18:32:40.921Z
+- replika=500cf8884868 | jumlah=1
+    contoh: nota/TKT-1797515744734-d483b6.json | pelanggan=Uji V2 NonRoot | kursi=- | waktu=2026-12-17T13:55:44.734Z
+- replika=d0923b78d12a | jumlah=1
+    contoh: nota/TKT-1797517315782-aa8aa5.json | pelanggan=Uji Via Worker | kursi=- | waktu=2026-12-17T14:21:55.783Z
+- replika=6250ba3522cf | jumlah=1
+    contoh: nota/TKT-1797518039671-ad602d.json | pelanggan=Uji Via Worker | kursi=- | waktu=2026-12-17T14:33:59.671Z
+- replika=920fd1e49ffa | jumlah=1
+    contoh: nota/TKT-1797528173724-459ddc.json | pelanggan=budiman | kursi=- | waktu=2026-12-17T17:22:53.724Z
+- replika=821e067df54f | jumlah=1
+    contoh: nota/TKT-1797532733370-2297e2.json | pelanggan=nur | kursi=A1 | waktu=2026-12-17T18:38:53.370Z
+- replika=f5b2f468d8b8 | jumlah=1
+    contoh: nota/TKT-1797532361152-092c0b.json | pelanggan=LockTest-J17-00 | kursi=J17 | waktu=2026-12-17T18:32:41.152Z

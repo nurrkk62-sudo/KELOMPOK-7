@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440" style="font-family:Segoe UI,Arial,sans-serif;background:#ffffff">
+<text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Perbandingan Stress Test 3x3 — Bioskop Layar Mas (0% Error)</text>
+<text x="265.0" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Throughput (Requests/Second)</text>
+<line x1="70" y1="356.0" x2="460" y2="356.0" stroke="#e2e8f0"/>
+<text x="62" y="360.0" text-anchor="end" font-size="11" fill="#475569">0</text>
+<line x1="70" y1="288.5" x2="460" y2="288.5" stroke="#e2e8f0"/>
+<text x="62" y="292.5" text-anchor="end" font-size="11" fill="#475569">1248</text>
+<line x1="70" y1="221.0" x2="460" y2="221.0" stroke="#e2e8f0"/>
+<text x="62" y="225.0" text-anchor="end" font-size="11" fill="#475569">2496</text>
+<line x1="70" y1="153.5" x2="460" y2="153.5" stroke="#e2e8f0"/>
+<text x="62" y="157.5" text-anchor="end" font-size="11" fill="#475569">3745</text>
+<line x1="70" y1="86.0" x2="460" y2="86.0" stroke="#e2e8f0"/>
+<text x="62" y="90.0" text-anchor="end" font-size="11" fill="#475569">4993</text>
+<line x1="70" y1="356" x2="460" y2="356" stroke="#334155" stroke-width="1.5"/>
+<line x1="70" y1="86" x2="70" y2="356" stroke="#334155" stroke-width="1.5"/>
+<rect x="87.0" y="318.6" width="30.0" height="37.4" rx="3" fill="#64748b"/>
+<text x="102.0" y="313.6" text-anchor="middle" font-size="9.5" fill="#0f172a">691</text>
+<rect x="119.0" y="234.4" width="30.0" height="121.6" rx="3" fill="#2563eb"/>
+<text x="134.0" y="229.4" text-anchor="middle" font-size="9.5" fill="#0f172a">2248</text>
+<rect x="151.0" y="164.0" width="30.0" height="192.0" rx="3" fill="#b42318"/>
+<text x="166.0" y="159.0" text-anchor="middle" font-size="9.5" fill="#0f172a">3550</text>
+<text x="135.0" y="378" text-anchor="middle" font-size="12" fill="#334155">c=10</text>
+<rect x="217.0" y="300.2" width="30.0" height="55.8" rx="3" fill="#64748b"/>
+<text x="232.0" y="295.2" text-anchor="middle" font-size="9.5" fill="#0f172a">1032</text>
+<rect x="249.0" y="220.4" width="30.0" height="135.6" rx="3" fill="#2563eb"/>
+<text x="264.0" y="215.4" text-anchor="middle" font-size="9.5" fill="#0f172a">2507</text>
+<rect x="281.0" y="127.2" width="30.0" height="228.8" rx="3" fill="#b42318"/>
+<text x="296.0" y="122.2" text-anchor="middle" font-size="9.5" fill="#0f172a">4231</text>
+<text x="265.0" y="378" text-anchor="middle" font-size="12" fill="#334155">c=50</text>
+<rect x="347.0" y="278.2" width="30.0" height="77.8" rx="3" fill="#64748b"/>
+<text x="362.0" y="273.2" text-anchor="middle" font-size="9.5" fill="#0f172a">1438</text>
+<rect x="379.0" y="190.7" width="30.0" height="165.3" rx="3" fill="#2563eb"/>
+<text x="394.0" y="185.7" text-anchor="middle" font-size="9.5" fill="#0f172a">3056</text>
+<rect x="411.0" y="185.8" width="30.0" height="170.2" rx="3" fill="#b42318"/>
+<text x="426.0" y="180.8" text-anchor="middle" font-size="9.5" fill="#0f172a">3148</text>
+<text x="395.0" y="378" text-anchor="middle" font-size="12" fill="#334155">c=150</text>
+<text x="265.0" y="398" text-anchor="middle" font-size="11" fill="#64748b">Tingkat Konkurensi (lebih tinggi lebih baik)</text>
+<text x="745.0" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Latensi Rata-rata (ms)</text>
+<line x1="550" y1="356.0" x2="940" y2="356.0" stroke="#e2e8f0"/>
+<text x="542" y="360.0" text-anchor="end" font-size="11" fill="#475569">0</text>
+<line x1="550" y1="288.5" x2="940" y2="288.5" stroke="#e2e8f0"/>
+<text x="542" y="292.5" text-anchor="end" font-size="11" fill="#475569">31</text>
+<line x1="550" y1="221.0" x2="940" y2="221.0" stroke="#e2e8f0"/>
+<text x="542" y="225.0" text-anchor="end" font-size="11" fill="#475569">62</text>
+<line x1="550" y1="153.5" x2="940" y2="153.5" stroke="#e2e8f0"/>
+<text x="542" y="157.5" text-anchor="end" font-size="11" fill="#475569">92</text>
+<line x1="550" y1="86.0" x2="940" y2="86.0" stroke="#e2e8f0"/>
+<text x="542" y="90.0" text-anchor="end" font-size="11" fill="#475569">123</text>
+<line x1="550" y1="356" x2="940" y2="356" stroke="#334155" stroke-width="1.5"/>
+<line x1="550" y1="86" x2="550" y2="356" stroke="#334155" stroke-width="1.5"/>
+<rect x="567.0" y="324.3" width="30.0" height="31.7" rx="3" fill="#64748b"/>
+<text x="582.0" y="319.3" text-anchor="middle" font-size="9.5" fill="#0f172a">14.5</text>
+<rect x="599.0" y="346.2" width="30.0" height="9.8" rx="3" fill="#2563eb"/>
+<text x="614.0" y="341.2" text-anchor="middle" font-size="9.5" fill="#0f172a">4.4</text>
+<rect x="631.0" y="349.8" width="30.0" height="6.2" rx="3" fill="#b42318"/>
+<text x="646.0" y="344.8" text-anchor="middle" font-size="9.5" fill="#0f172a">2.8</text>
+<text x="615.0" y="378" text-anchor="middle" font-size="12" fill="#334155">c=10</text>
+<rect x="697.0" y="249.7" width="30.0" height="106.3" rx="3" fill="#64748b"/>
+<text x="712.0" y="244.7" text-anchor="middle" font-size="9.5" fill="#0f172a">48.4</text>
+<rect x="729.0" y="312.2" width="30.0" height="43.8" rx="3" fill="#2563eb"/>
+<text x="744.0" y="307.2" text-anchor="middle" font-size="9.5" fill="#0f172a">19.9</text>
+<rect x="761.0" y="330.1" width="30.0" height="25.9" rx="3" fill="#b42318"/>
+<text x="776.0" y="325.1" text-anchor="middle" font-size="9.5" fill="#0f172a">11.8</text>
+<text x="745.0" y="378" text-anchor="middle" font-size="12" fill="#334155">c=50</text>
+<rect x="827.0" y="127.2" width="30.0" height="228.8" rx="3" fill="#64748b"/>
+<text x="842.0" y="122.2" text-anchor="middle" font-size="9.5" fill="#0f172a">104.3</text>
+<rect x="859.0" y="248.3" width="30.0" height="107.7" rx="3" fill="#2563eb"/>
+<text x="874.0" y="243.3" text-anchor="middle" font-size="9.5" fill="#0f172a">49.1</text>
+<rect x="891.0" y="251.4" width="30.0" height="104.6" rx="3" fill="#b42318"/>
+<text x="906.0" y="246.4" text-anchor="middle" font-size="9.5" fill="#0f172a">47.6</text>
+<text x="875.0" y="378" text-anchor="middle" font-size="12" fill="#334155">c=150</text>
+<text x="745.0" y="398" text-anchor="middle" font-size="11" fill="#64748b">Tingkat Konkurensi (lebih rendah lebih baik)</text>
+<rect x="340" y="405" width="14" height="14" rx="2" fill="#64748b"/>
+<text x="360" y="417" font-size="12" fill="#1e293b">1 Replika</text>
+<rect x="455" y="405" width="14" height="14" rx="2" fill="#2563eb"/>
+<text x="475" y="417" font-size="12" fill="#1e293b">3 Replika</text>
+<rect x="570" y="405" width="14" height="14" rx="2" fill="#b42318"/>
+<text x="590" y="417" font-size="12" fill="#1e293b">5 Replika</text>
+</svg>
