@@ -1,86 +1,60 @@
 version: "3.8"
-
 services:
+  rustfs:
+    image: rustfs/rustfs:latest
+    command: ["rustfs", "/data"]
+    ports: [{target: 9000, published: 9000, protocol: tcp, mode: ingress}, {target: 9001, published: 9001, protocol: tcp, mode: ingress}]
+    environment:
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS: "*"
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ACCESS_KEY_FILE: /run/secrets/rustfs_access
+      RUSTFS_SECRET_KEY_FILE: /run/secrets/rustfs_secret
+    secrets: [rustfs_access, rustfs_secret]
+    volumes: ["rustfs_data:/data"]
+    networks: [tiket-net]
+    deploy:
+      replicas: 1
+      placement:
+        constraints: ["node.labels.role == storage"]
+      restart_policy: {condition: any, delay: 5s}
   init-bucket:
-    image: node:20-alpine
-    working_dir: /app
-    volumes:
-      - .:/app
+    image: 192.168.1.28:5000/tiket-bioskop:v4
     command: ["sh", "/app/init-bucket.sh"]
     environment:
-      AWS_ENDPOINT: http://10.149.68.164:9000
+      AWS_ENDPOINT: http://rustfs:9000
       AWS_DEFAULT_REGION: us-east-1
       AWS_BUCKET: tiket-nota
-      AWS_ACCESS_KEY_ID: rustfs_admin
-      AWS_SECRET_ACCESS_KEY: rustfs_secret_key
       AWS_USE_PATH_STYLE_ENDPOINT: "true"
-    networks:
-      - tiket-net
+    secrets: [rustfs_access, rustfs_secret]
+    networks: [tiket-net]
     deploy:
-      placement:
-        constraints:
-          - node.labels.role == storage
-      restart_policy:
-        condition: on-failure
-        delay: 5s
-
+      restart_policy: {condition: on-failure, delay: 5s}
   tiket_app:
-    image: 10.149.68.164:5000/tiket-bioskop:v1
-    user: "0:0"
-    ports:
-      - target: 3001
-        published: 3011
-        protocol: tcp
-        mode: ingress
+    image: 192.168.1.28:5000/tiket-bioskop:v4
+    ports: [{target: 3001, published: 3001, protocol: tcp, mode: ingress}]
     environment:
       APP_HOST: 0.0.0.0
-      APP_PORT: 3001
-      AWS_ENDPOINT: http://10.149.68.164:9000
+      APP_PORT: "3001"
+      AWS_ENDPOINT: http://rustfs:9000
       AWS_DEFAULT_REGION: us-east-1
       AWS_BUCKET: tiket-nota
-      AWS_ACCESS_KEY_ID: rustfs_admin
-      AWS_SECRET_ACCESS_KEY: rustfs_secret_key
       AWS_USE_PATH_STYLE_ENDPOINT: "true"
       DATA_DIR: /app/data-app
-      SESSION_SECRET: bioskop-layar-mas-secret
-    secrets:
-      - rustfs_access
-      - rustfs_secret
-    volumes:
-      - app_data:/app/data-app
-    networks:
-      - tiket-net
+    secrets: [rustfs_access, rustfs_secret, session_secret]
+    volumes: ["app_data:/app/data-app"]
+    networks: [tiket-net]
     deploy:
       replicas: 3
-      resources:
-        limits:
-          cpus: "0.50"
-          memory: 256M
-        reservations:
-          cpus: "0.10"
-          memory: 64M
-      update_config:
-        parallelism: 1
-        delay: 5s
-        order: start-first
-        failure_action: rollback
-      rollback_config:
-        parallelism: 1
-        delay: 5s
-      restart_policy:
-        condition: any
-        delay: 5s
-
+      resources: {limits: {cpus: "0.50", memory: 256M}, reservations: {cpus: "0.10", memory: 64M}}
+      update_config: {parallelism: 1, delay: 5s, order: start-first, failure_action: rollback}
+      rollback_config: {parallelism: 1, delay: 5s, order: start-first}
+      restart_policy: {condition: any, delay: 5s}
 secrets:
-  rustfs_access:
-    external: true
-  rustfs_secret:
-    external: true
-
-volumes:
-  app_data:
-
-networks:
-  tiket-net:
-    external: true
-    attachable: true
+  rustfs_access: {external: true, name: rustfs_access_v2}
+  rustfs_secret: {external: true, name: rustfs_secret_v2}
+  session_secret: {external: true}
+volumes: {rustfs_data: {}, app_data: {}}
+networks: {tiket-net: {external: true}}

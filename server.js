@@ -37,7 +37,7 @@ app.get('/', (req, res) => {
 app.post('/simpan', async (req, res) => {
   const item = menu.map(p => ({ ...p, qty: parseInt(req.body['q_' + p.kode] || 0, 10) })).filter(p => p.qty > 0);
   if (!item.length) return res.status(400).send(halaman('<div class="msg err">Belum ada item dipilih. <a href="/">Kembali</a></div>', 'baru'));
-  const id = 'TKT-' + Date.now();
+  const id = 'TKT-' + Date.now() + '-' + require('crypto').randomUUID().slice(0, 6);
   const nota = { id, waktu: new Date().toISOString(), replika: REPLIKA, pelanggan: req.body.pelanggan, item, total: item.reduce((t, p) => t + p.harga * p.qty, 0) };
   try {
     await simpan(`nota/${id}.json`, JSON.stringify(nota, null, 2), 'application/json');
