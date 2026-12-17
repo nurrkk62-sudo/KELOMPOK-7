@@ -1,0 +1,35 @@
+Waktu uji (UTC): 2026-12-17 18:32:40 UTC
+Endpoint uji   : http://192.168.1.28:3001 (Manager) & http://192.168.1.27:3001 (Worker)
+
+=== SKENARIO 1: 2 Pembeli Serentak - Kursi Sama (S4 21:30 J19) ===
+Total: 2 | Sukses(200): 1 | Ditolak(409): 1 | Error lain: 0 | STATUS: LULUS
+  [SUKSES]   http://192.168.1.27:3001 kursi=J19 id=TKT-1797532360921-5546e0 (130.9 ms)
+  [DITOLAK]  http://192.168.1.28:3001 kursi=J19 HTTP 409 (95.5 ms) - kursi sudah dipesan
+
+=== SKENARIO 2: 20 Pembeli Serentak - Kursi Sama (S4 21:30 J20) ===
+Total: 20 | Sukses(200): 1 | Ditolak(409): 19 | Error lain: 0 | STATUS: LULUS
+  [SUKSES]   http://192.168.1.28:3001 kursi=J20 id=TKT-1797532361065-2e41f9 (92.6 ms)
+  [DITOLAK]  http://192.168.1.27:3001 kursi=J20 HTTP 409 (72.5 ms) - kursi sudah dipesan
+  [DITOLAK]  http://192.168.1.28:3001 kursi=J20 HTTP 409 (55.9 ms) - kursi sudah dipesan
+  [DITOLAK]  http://192.168.1.27:3001 kursi=J20 HTTP 409 (52.3 ms) - kursi sudah dipesan
+  [DITOLAK]  http://192.168.1.28:3001 kursi=J20 HTTP 409 (31.9 ms) - kursi sudah dipesan
+  [DITOLAK]  http://192.168.1.27:3001 kursi=J20 HTTP 409 (80.0 ms) - kursi sudah dipesan
+  ... (+14 penolakan 409 lainnya)
+
+=== SKENARIO 3: 2 Pembeli Serentak - Kursi Beda (S4 21:30 J17 vs J18) ===
+Total: 2 | Sukses(200): 2 | Ditolak(409): 0 | Error lain: 0 | STATUS: LULUS
+  [SUKSES]   http://192.168.1.28:3001 kursi=J17 id=TKT-1797532361152-092c0b (47.5 ms)
+  [SUKSES]   http://192.168.1.27:3001 kursi=J18 id=TKT-1797532361152-9ba0b1 (34.9 ms)
+
+=== VERIFIKASI OBJEK DI RUSTFS (tiket-nota) ===
+Total objek nota/       : 584
+Total objek kursi-lock/ : 4 -> [
+  'kursi-lock/S4-2130-J17.json',
+  'kursi-lock/S4-2130-J18.json',
+  'kursi-lock/S4-2130-J19.json',
+  'kursi-lock/S4-2130-J20.json'
+]
+  LOCK kursi-lock/S4-2130-J17.json => id=TKT-1797532361152-092c0b pelanggan=LockTest-J17-00 replika=f5b2f468d8b8
+  LOCK kursi-lock/S4-2130-J18.json => id=TKT-1797532361152-9ba0b1 pelanggan=LockTest-J18-01 replika=a165df4c4364
+  LOCK kursi-lock/S4-2130-J19.json => id=TKT-1797532360921-5546e0 pelanggan=LockTest-J19-01 replika=a165df4c4364
+  LOCK kursi-lock/S4-2130-J20.json => id=TKT-1797532361065-2e41f9 pelanggan=LockTest-J20-00 replika=a165df4c4364

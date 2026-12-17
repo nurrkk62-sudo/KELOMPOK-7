@@ -1,8 +1,9 @@
 require('dotenv').config();
 const express = require('express');
 const os = require('os');
+const { randomUUID } = require('crypto');
 const menu = require('./data/menu.json');
-const { simpan, daftar, ambil, BUCKET } = require('./lib/storage');
+const { simpan, simpanJikaBelumAda, hapus, daftar, ambil, BUCKET } = require('./lib/storage');
 
 const app = express();
 require('./lib/auth')(app, { brand: 'Bioskop Layar Mas', warna: '#b42318', slogan: '4 studio, kursi empuk, popcorn hangat.', loginBg: '', aksi: {'/simpan':'Menyimpan transaksi'} });
@@ -29,7 +30,10 @@ app.get('/', (req, res) => {
   const pesan = req.query.id ? `<div class="msg">Tersimpan &mdash; <a href="/nota/${esc(req.query.id)}">lihat nota ${esc(req.query.id)}</a></div>` : '';
   res.send(halaman(`<form method="post" action="/simpan"><div class="wrap"><div class="grid">${kartu}</div>
     <div class="receipt"><h2>BIOSKOP LAYAR MAS</h2><div class="c">Mall Panakkukang Lt. 3</div><hr>
-    <label>Nama pembeli<input name="pelanggan" required></label><hr>
+    <label>Nama pembeli<input name="pelanggan" required></label>
+    <label>Studio<select name="studio" style="width:100%"><option value="1">Studio 1</option><option value="2">Studio 2</option><option value="3">Studio 3</option><option value="4">Studio 4</option></select></label>
+    <label>Jadwal<select name="jadwal" style="width:100%"><option value="12:00">12:00</option><option value="15:00">15:00</option><option value="19:00" selected>19:00</option><option value="21:30">21:30</option></select></label>
+    <label>No. kursi (opsional, A1&ndash;J20)<input name="kursi" placeholder="Kosongkan jika tanpa kursi" maxlength="3" autocomplete="off"></label><hr>
     <div id="isi"></div><hr><div class="l tot"><span>TOTAL</span><span id="total">Rp 0</span></div><hr>
     <button>CETAK TIKET</button></div></div></form><script src="/kasir.js"></script>`, 'baru', pesan));
 });
@@ -37,12 +41,50 @@ app.get('/', (req, res) => {
 app.post('/simpan', async (req, res) => {
   const item = menu.map(p => ({ ...p, qty: parseInt(req.body['q_' + p.kode] || 0, 10) })).filter(p => p.qty > 0);
   if (!item.length) return res.status(400).send(halaman('<div class="msg err">Belum ada item dipilih. <a href="/">Kembali</a></div>', 'baru'));
-  const id = 'TKT-' + Date.now() + '-' + require('crypto').randomUUID().slice(0, 6);
-  const nota = { id, waktu: new Date().toISOString(), replika: REPLIKA, pelanggan: req.body.pelanggan, item, total: item.reduce((t, p) => t + p.harga * p.qty, 0) };
+
+  const kursi = String(req.body.kursi || '').trim().toUpperCase();
+  const studioRaw = String(req.body.studio || '1').trim();
+  const studio = /^[1-4]$/.test(studioRaw) ? studioRaw : '1';
+  const jadwalRaw = String(req.body.jadwal || '19:00').trim();
+  const jadwal = ['12:00', '15:00', '19:00', '21:30'].includes(jadwalRaw) ? jadwalRaw : '19:00';
+
+  if (kursi && !/^[A-J](?:[1-9]|1[0-9]|20)$/.test(kursi)) {
+    return res.status(400).send(halaman('<div class="msg err">Format kursi tidak valid (gunakan A1&ndash;J20). <a href="/">Kembali</a></div>', 'baru'));
+  }
+
+  const id = 'TKT-' + Date.now() + '-' + randomUUID().slice(0, 6);
+  const nota = {
+    id,
+    waktu: new Date().toISOString(),
+    replika: REPLIKA,
+    pelanggan: req.body.pelanggan,
+    ...(kursi ? { studio, jadwal, kursi } : {}),
+    item,
+    total: item.reduce((t, p) => t + p.harga * p.qty, 0),
+  };
+
+  let lockKey = null;
   try {
+    if (kursi) {
+      lockKey = `kursi-lock/S${studio}-${jadwal.replace(':', '')}-${kursi}.json`;
+      const lock = await simpanJikaBelumAda(
+        lockKey,
+        JSON.stringify({ id, studio, jadwal, kursi, pelanggan: req.body.pelanggan, replika: REPLIKA, waktu: nota.waktu }, null, 2),
+        'application/json'
+      );
+      if (!lock.ok) {
+        return res.status(409).send(halaman(
+          `<div class="msg err">Kursi <b>${esc(kursi)}</b> (Studio ${esc(studio)}, ${esc(jadwal)}) sudah dipesan pembeli lain. <a href="/">Pilih kursi lain</a></div>`,
+          'baru'
+        ));
+      }
+    }
     await simpan(`nota/${id}.json`, JSON.stringify(nota, null, 2), 'application/json');
     res.redirect('/?id=' + id);
   } catch (e) {
+    if (lockKey) {
+      await hapus(lockKey).catch(() => {});
+    }
     res.status(500).send(halaman(`<div class="msg err">Nota gagal disimpan ke arsip (${esc(BUCKET)}). ${esc(e.name || '')}: ${esc(e.message)}</div>`, 'baru'));
   }
 });
@@ -63,9 +105,10 @@ app.get('/nota/:id', async (req, res) => {
   try {
     const o = await ambil(`nota/${req.params.id}.json`);
     const s = JSON.parse(await o.Body.transformToString());
+    const infoKursi = s.kursi ? `<br>Studio ${esc(s.studio || '1')} &middot; ${esc(s.jadwal || '-')} &middot; Kursi <b>${esc(s.kursi)}</b>` : '';
     const b = s.item.map(i => `<div class="l"><span>${i.qty} x ${esc(i.nama)}</span><span>${rp(i.harga * i.qty)}</span></div>`).join('');
     res.send(halaman(`<div class="page" style="max-width:380px"><div class="receipt"><h2>BIOSKOP LAYAR MAS</h2>
-      <div class="c">${esc(s.id)}<br>${new Date(s.waktu).toLocaleString('id-ID')}<br>Nama pembeli: ${esc(s.pelanggan)}<br>Dilayani: ${esc(s.replika)}</div><hr>
+      <div class="c">${esc(s.id)}<br>${new Date(s.waktu).toLocaleString('id-ID')}<br>Nama pembeli: ${esc(s.pelanggan)}${infoKursi}<br>Dilayani: ${esc(s.replika)}</div><hr>
       ${b}<hr><div class="l tot"><span>TOTAL</span><span>${rp(s.total)}</span></div><hr><div class="c">Selamat menonton</div></div>
       <p><a href="/riwayat">&larr; Riwayat</a></p></div>`, 'riwayat'));
   } catch (e) { res.status(404).send(halaman('<div class="msg err">Nota tidak ditemukan.</div>', 'riwayat')); }

@@ -21,7 +21,7 @@ services:
         constraints: ["node.labels.role == storage"]
       restart_policy: {condition: any, delay: 5s}
   init-bucket:
-    image: 192.168.1.28:5000/tiket-bioskop:v4
+    image: 192.168.1.28:5000/tiket-bioskop:v5
     command: ["sh", "/app/init-bucket.sh"]
     environment:
       AWS_ENDPOINT: http://rustfs:9000
@@ -33,7 +33,7 @@ services:
     deploy:
       restart_policy: {condition: on-failure, delay: 5s}
   tiket_app:
-    image: 192.168.1.28:5000/tiket-bioskop:v4
+    image: 192.168.1.28:5000/tiket-bioskop:v5
     ports: [{target: 3001, published: 3001, protocol: tcp, mode: ingress}]
     environment:
       APP_HOST: 0.0.0.0
