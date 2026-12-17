@@ -1,0 +1,411 @@
+========== 1 REPLIKA ==========
+tiket_tiket_app scaled to 1
+overall progress: 0 out of 1 tasks
+1/1:  
+overall progress: 3 out of 1 tasks
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 5 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 5 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 5 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 5 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 5 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 4 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 4 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 4 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 4 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 4 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 3 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 3 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 3 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 3 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 3 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 2 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 2 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 2 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 2 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 1 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 1 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 1 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 1 seconds to verify that tasks are stable...
+1/1: task: non-zero exit (1)
+overall progress: 1 out of 1 tasks
+verify: Waiting 1 seconds to verify that tasks are stable...
+verify: Service tiket_tiket_app converged
+NAME                NODE                CURRENT STATE
+tiket_tiket_app.1   Nur-rahma-karyadi   Running 4 minutes ago
+--- wrk ---
+Running 15s test @ http://192.168.1.28:3001/health
+  2 threads and 50 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    94.82ms  146.66ms   1.86s    96.71%
+    Req/Sec   358.42    192.26   750.00     64.83%
+  10467 requests in 15.10s, 2.75MB read
+  Socket errors: connect 0, read 0, write 0, timeout 1
+Requests/sec:    693.40
+Transfer/sec:    186.22KB
+--- ab ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 300 requests
+Completed 600 requests
+Completed 900 requests
+Completed 1200 requests
+Completed 1500 requests
+Completed 1800 requests
+Completed 2100 requests
+Completed 2400 requests
+Completed 2700 requests
+Completed 3000 requests
+Finished 3000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      50
+Time taken for tests:   3.902 seconds
+Complete requests:      3000
+Failed requests:        0
+Keep-Alive requests:    3000
+Total transferred:      825000 bytes
+HTML transferred:       120000 bytes
+Requests per second:    768.93 [#/sec] (mean)
+Time per request:       65.026 [ms] (mean)
+Time per request:       1.301 [ms] (mean, across all concurrent requests)
+Transfer rate:          206.50 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.3      0       3
+Processing:     3   65  43.6     73     299
+Waiting:        2   65  43.6     73     299
+Total:          3   65  43.6     73     299
+
+Percentage of the requests served within a certain time (ms)
+  50%     73
+  66%     81
+  75%     86
+  80%     90
+  90%    102
+  95%    161
+  98%    198
+  99%    213
+ 100%    299 (longest request)
+========== 3 REPLIKA ==========
+tiket_tiket_app scaled to 3
+overall progress: 0 out of 3 tasks
+1/3:  
+2/3:  
+3/3:  
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 1 out of 3 tasks
+overall progress: 3 out of 3 tasks
+verify: Waiting 5 seconds to verify that tasks are stable...
+verify: Waiting 5 seconds to verify that tasks are stable...
+verify: Waiting 5 seconds to verify that tasks are stable...
+verify: Waiting 5 seconds to verify that tasks are stable...
+verify: Waiting 5 seconds to verify that tasks are stable...
+verify: Waiting 4 seconds to verify that tasks are stable...
+verify: Waiting 4 seconds to verify that tasks are stable...
+verify: Waiting 4 seconds to verify that tasks are stable...
+verify: Waiting 4 seconds to verify that tasks are stable...
+verify: Waiting 4 seconds to verify that tasks are stable...
+verify: Waiting 3 seconds to verify that tasks are stable...
+verify: Waiting 3 seconds to verify that tasks are stable...
+verify: Waiting 3 seconds to verify that tasks are stable...
+verify: Waiting 3 seconds to verify that tasks are stable...
+verify: Waiting 3 seconds to verify that tasks are stable...
+verify: Waiting 2 seconds to verify that tasks are stable...
+verify: Waiting 2 seconds to verify that tasks are stable...
+verify: Waiting 2 seconds to verify that tasks are stable...
+verify: Waiting 2 seconds to verify that tasks are stable...
+verify: Waiting 2 seconds to verify that tasks are stable...
+verify: Waiting 1 seconds to verify that tasks are stable...
+verify: Waiting 1 seconds to verify that tasks are stable...
+verify: Waiting 1 seconds to verify that tasks are stable...
+verify: Waiting 1 seconds to verify that tasks are stable...
+verify: Service tiket_tiket_app converged
+NAME                NODE                CURRENT STATE
+tiket_tiket_app.1   Nur-rahma-karyadi   Running 4 minutes ago
+tiket_tiket_app.2   worker-swarm        Running 13 seconds ago
+tiket_tiket_app.3   worker-swarm        Running 13 seconds ago
+--- wrk ---
+Running 15s test @ http://192.168.1.28:3001/health
+  2 threads and 50 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    35.19ms   31.24ms 274.67ms   82.00%
+    Req/Sec   814.90    277.54     1.43k    61.67%
+  24419 requests in 15.09s, 6.40MB read
+Requests/sec:   1618.62
+Transfer/sec:    434.69KB
+--- ab ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 300 requests
+Completed 600 requests
+Completed 900 requests
+Completed 1200 requests
+Completed 1500 requests
+Completed 1800 requests
+Completed 2100 requests
+Completed 2400 requests
+Completed 2700 requests
+Completed 3000 requests
+Finished 3000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      50
+Time taken for tests:   1.584 seconds
+Complete requests:      3000
+Failed requests:        0
+Keep-Alive requests:    3000
+Total transferred:      825000 bytes
+HTML transferred:       120000 bytes
+Requests per second:    1893.56 [#/sec] (mean)
+Time per request:       26.405 [ms] (mean)
+Time per request:       0.528 [ms] (mean, across all concurrent requests)
+Transfer rate:          508.52 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.4      0       4
+Processing:     2   26  29.6     10     264
+Waiting:        1   26  29.6     10     264
+Total:          2   26  29.6     10     268
+
+Percentage of the requests served within a certain time (ms)
+  50%     10
+  66%     17
+  75%     48
+  80%     57
+  90%     68
+  95%     84
+  98%    100
+  99%    115
+ 100%    268 (longest request)
+========== 5 REPLIKA ==========
+tiket_tiket_app scaled to 5
+overall progress: 0 out of 5 tasks
+1/5:  
+2/5:  
+3/5:  
+4/5:  
+5/5:  
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 3 out of 5 tasks
+overall progress: 5 out of 5 tasks
+verify: Waiting 5 seconds to verify that tasks are stable...
+verify: Waiting 5 seconds to verify that tasks are stable...
+verify: Waiting 5 seconds to verify that tasks are stable...
+verify: Waiting 5 seconds to verify that tasks are stable...
+verify: Waiting 5 seconds to verify that tasks are stable...
+verify: Waiting 4 seconds to verify that tasks are stable...
+verify: Waiting 4 seconds to verify that tasks are stable...
+verify: Waiting 4 seconds to verify that tasks are stable...
+verify: Waiting 4 seconds to verify that tasks are stable...
+verify: Waiting 4 seconds to verify that tasks are stable...
+verify: Waiting 3 seconds to verify that tasks are stable...
+verify: Waiting 3 seconds to verify that tasks are stable...
+verify: Waiting 3 seconds to verify that tasks are stable...
+verify: Waiting 3 seconds to verify that tasks are stable...
+verify: Waiting 3 seconds to verify that tasks are stable...
+verify: Waiting 2 seconds to verify that tasks are stable...
+verify: Waiting 2 seconds to verify that tasks are stable...
+verify: Waiting 2 seconds to verify that tasks are stable...
+verify: Waiting 2 seconds to verify that tasks are stable...
+verify: Waiting 2 seconds to verify that tasks are stable...
+verify: Waiting 1 seconds to verify that tasks are stable...
+verify: Waiting 1 seconds to verify that tasks are stable...
+verify: Waiting 1 seconds to verify that tasks are stable...
+verify: Waiting 1 seconds to verify that tasks are stable...
+verify: Service tiket_tiket_app converged
+NAME                NODE                CURRENT STATE
+tiket_tiket_app.1   Nur-rahma-karyadi   Running 5 minutes ago
+tiket_tiket_app.2   worker-swarm        Running 49 seconds ago
+tiket_tiket_app.3   worker-swarm        Running 49 seconds ago
+tiket_tiket_app.4   worker-swarm        Running 13 seconds ago
+tiket_tiket_app.5   Nur-rahma-karyadi   Running 13 seconds ago
+--- wrk ---
+Running 15s test @ http://192.168.1.28:3001/health
+  2 threads and 50 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    21.95ms   22.15ms 175.57ms   83.66%
+    Req/Sec     1.50k   443.82     2.72k    65.67%
+  45007 requests in 15.05s, 11.80MB read
+Requests/sec:   2990.74
+Transfer/sec:    803.18KB
+--- ab ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 300 requests
+Completed 600 requests
+Completed 900 requests
+Completed 1200 requests
+Completed 1500 requests
+Completed 1800 requests
+Completed 2100 requests
+Completed 2400 requests
+Completed 2700 requests
+Completed 3000 requests
+Finished 3000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      50
+Time taken for tests:   0.906 seconds
+Complete requests:      3000
+Failed requests:        0
+Keep-Alive requests:    3000
+Total transferred:      825000 bytes
+HTML transferred:       120000 bytes
+Requests per second:    3312.55 [#/sec] (mean)
+Time per request:       15.094 [ms] (mean)
+Time per request:       0.302 [ms] (mean, across all concurrent requests)
+Transfer rate:          889.60 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   2.6      0      25
+Processing:     1   14  15.7      8     113
+Waiting:        0   14  15.7      8     113
+Total:          1   14  16.2      8     132
+
+Percentage of the requests served within a certain time (ms)
+  50%      8
+  66%     11
+  75%     15
+  80%     18
+  90%     38
+  95%     54
+  98%     64
+  99%     78
+ 100%    132 (longest request)

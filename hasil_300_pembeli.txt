@@ -1,0 +1,4 @@
+Total: 300 | Konkurensi: 50 | Waktu: 4.17s | RPS: 71.90
+Sukses: 264 | Gagal: 36 | ID TKT unik: 264
+Latensi (ms): p50=622.8 | p95=1144.1 | max=1692.4
+Rincian error: [('URLError: <urlopen error [Errno 111] Connection refused>', 16), ('ConnectionResetError: [Errno 104] Connection reset by peer', 15), ('RemoteDisconnected: Remote end closed connection without response', 5)]

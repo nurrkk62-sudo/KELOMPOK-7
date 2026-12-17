@@ -1,0 +1,498 @@
+========== 1 REPLIKA ==========
+--- Beban c=10 n=1000 ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 100 requests
+Completed 200 requests
+Completed 300 requests
+Completed 400 requests
+Completed 500 requests
+Completed 600 requests
+Completed 700 requests
+Completed 800 requests
+Completed 900 requests
+Completed 1000 requests
+Finished 1000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      10
+Time taken for tests:   1.446 seconds
+Complete requests:      1000
+Failed requests:        0
+Keep-Alive requests:    1000
+Total transferred:      275000 bytes
+HTML transferred:       40000 bytes
+Requests per second:    691.49 [#/sec] (mean)
+Time per request:       14.461 [ms] (mean)
+Time per request:       1.446 [ms] (mean, across all concurrent requests)
+Transfer rate:          185.70 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.1      0       1
+Processing:     2   14  22.7      5      97
+Waiting:        2   14  22.7      5      97
+Total:          2   14  22.7      5      97
+
+Percentage of the requests served within a certain time (ms)
+  50%      5
+  66%      6
+  75%      8
+  80%      9
+  90%     55
+  95%     73
+  98%     93
+  99%     94
+ 100%     97 (longest request)
+--- Beban c=50 n=3000 ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 300 requests
+Completed 600 requests
+Completed 900 requests
+Completed 1200 requests
+Completed 1500 requests
+Completed 1800 requests
+Completed 2100 requests
+Completed 2400 requests
+Completed 2700 requests
+Completed 3000 requests
+Finished 3000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      50
+Time taken for tests:   2.907 seconds
+Complete requests:      3000
+Failed requests:        0
+Keep-Alive requests:    3000
+Total transferred:      825000 bytes
+HTML transferred:       120000 bytes
+Requests per second:    1032.03 [#/sec] (mean)
+Time per request:       48.448 [ms] (mean)
+Time per request:       0.969 [ms] (mean, across all concurrent requests)
+Transfer rate:          277.16 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.3      0       4
+Processing:     2   48  52.9     30     787
+Waiting:        1   48  52.9     30     787
+Total:          3   48  53.1     30     792
+
+Percentage of the requests served within a certain time (ms)
+  50%     30
+  66%     69
+  75%     79
+  80%     82
+  90%     87
+  95%     94
+  98%    109
+  99%    116
+ 100%    792 (longest request)
+--- Beban c=150 n=6000 ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 600 requests
+Completed 1200 requests
+Completed 1800 requests
+Completed 2400 requests
+Completed 3000 requests
+Completed 3600 requests
+Completed 4200 requests
+Completed 4800 requests
+Completed 5400 requests
+Completed 6000 requests
+Finished 6000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      150
+Time taken for tests:   4.171 seconds
+Complete requests:      6000
+Failed requests:        0
+Keep-Alive requests:    6000
+Total transferred:      1650000 bytes
+HTML transferred:       240000 bytes
+Requests per second:    1438.42 [#/sec] (mean)
+Time per request:       104.281 [ms] (mean)
+Time per request:       0.695 [ms] (mean, across all concurrent requests)
+Transfer rate:          386.29 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.7      0       6
+Processing:     6  103 167.3     90    2945
+Waiting:        1  103 167.3     90    2945
+Total:          6  103 167.5     90    2947
+
+Percentage of the requests served within a certain time (ms)
+  50%     90
+  66%    102
+  75%    110
+  80%    113
+  90%    147
+  95%    172
+  98%    192
+  99%    337
+ 100%   2947 (longest request)
+========== 3 REPLIKA ==========
+--- Beban c=10 n=1000 ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 100 requests
+Completed 200 requests
+Completed 300 requests
+Completed 400 requests
+Completed 500 requests
+Completed 600 requests
+Completed 700 requests
+Completed 800 requests
+Completed 900 requests
+Completed 1000 requests
+Finished 1000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      10
+Time taken for tests:   0.445 seconds
+Complete requests:      1000
+Failed requests:        0
+Keep-Alive requests:    1000
+Total transferred:      275000 bytes
+HTML transferred:       40000 bytes
+Requests per second:    2248.37 [#/sec] (mean)
+Time per request:       4.448 [ms] (mean)
+Time per request:       0.445 [ms] (mean, across all concurrent requests)
+Transfer rate:          603.81 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.1      0       2
+Processing:     1    4  10.4      2      81
+Waiting:        1    4  10.4      2      81
+Total:          1    4  10.4      2      81
+
+Percentage of the requests served within a certain time (ms)
+  50%      2
+  66%      2
+  75%      3
+  80%      3
+  90%      6
+  95%     12
+  98%     51
+  99%     59
+ 100%     81 (longest request)
+--- Beban c=50 n=3000 ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 300 requests
+Completed 600 requests
+Completed 900 requests
+Completed 1200 requests
+Completed 1500 requests
+Completed 1800 requests
+Completed 2100 requests
+Completed 2400 requests
+Completed 2700 requests
+Completed 3000 requests
+Finished 3000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      50
+Time taken for tests:   1.197 seconds
+Complete requests:      3000
+Failed requests:        0
+Keep-Alive requests:    3000
+Total transferred:      825000 bytes
+HTML transferred:       120000 bytes
+Requests per second:    2507.25 [#/sec] (mean)
+Time per request:       19.942 [ms] (mean)
+Time per request:       0.399 [ms] (mean, across all concurrent requests)
+Transfer rate:          673.33 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.3      0       3
+Processing:     2   20  24.0      8     105
+Waiting:        1   20  24.0      8     105
+Total:          2   20  24.0      8     105
+
+Percentage of the requests served within a certain time (ms)
+  50%      8
+  66%     13
+  75%     20
+  80%     44
+  90%     65
+  95%     75
+  98%     80
+  99%     83
+ 100%    105 (longest request)
+--- Beban c=150 n=6000 ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 600 requests
+Completed 1200 requests
+Completed 1800 requests
+Completed 2400 requests
+Completed 3000 requests
+Completed 3600 requests
+Completed 4200 requests
+Completed 4800 requests
+Completed 5400 requests
+Completed 6000 requests
+Finished 6000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      150
+Time taken for tests:   1.963 seconds
+Complete requests:      6000
+Failed requests:        0
+Keep-Alive requests:    6000
+Total transferred:      1650000 bytes
+HTML transferred:       240000 bytes
+Requests per second:    3055.87 [#/sec] (mean)
+Time per request:       49.086 [ms] (mean)
+Time per request:       0.327 [ms] (mean, across all concurrent requests)
+Transfer rate:          820.67 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.5      0       5
+Processing:     1   48  63.6     24    1064
+Waiting:        1   48  63.6     24    1064
+Total:          1   48  63.7     24    1065
+
+Percentage of the requests served within a certain time (ms)
+  50%     24
+  66%     64
+  75%     76
+  80%     81
+  90%     92
+  95%    112
+  98%    153
+  99%    177
+ 100%   1065 (longest request)
+========== 5 REPLIKA ==========
+--- Beban c=10 n=1000 ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 100 requests
+Completed 200 requests
+Completed 300 requests
+Completed 400 requests
+Completed 500 requests
+Completed 600 requests
+Completed 700 requests
+Completed 800 requests
+Completed 900 requests
+Completed 1000 requests
+Finished 1000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      10
+Time taken for tests:   0.282 seconds
+Complete requests:      1000
+Failed requests:        0
+Keep-Alive requests:    1000
+Total transferred:      275000 bytes
+HTML transferred:       40000 bytes
+Requests per second:    3550.35 [#/sec] (mean)
+Time per request:       2.817 [ms] (mean)
+Time per request:       0.282 [ms] (mean, across all concurrent requests)
+Transfer rate:          953.46 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.2      0       2
+Processing:     0    2   4.8      1      70
+Waiting:        0    2   4.8      1      70
+Total:          0    2   4.8      1      70
+
+Percentage of the requests served within a certain time (ms)
+  50%      1
+  66%      2
+  75%      2
+  80%      2
+  90%      3
+  95%      4
+  98%     11
+  99%     24
+ 100%     70 (longest request)
+--- Beban c=50 n=3000 ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 300 requests
+Completed 600 requests
+Completed 900 requests
+Completed 1200 requests
+Completed 1500 requests
+Completed 1800 requests
+Completed 2100 requests
+Completed 2400 requests
+Completed 2700 requests
+Completed 3000 requests
+Finished 3000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      50
+Time taken for tests:   0.709 seconds
+Complete requests:      3000
+Failed requests:        0
+Keep-Alive requests:    3000
+Total transferred:      825000 bytes
+HTML transferred:       120000 bytes
+Requests per second:    4231.16 [#/sec] (mean)
+Time per request:       11.817 [ms] (mean)
+Time per request:       0.236 [ms] (mean, across all concurrent requests)
+Transfer rate:          1136.30 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.2      0       2
+Processing:     1   12  15.2      6      94
+Waiting:        1   11  15.2      6      94
+Total:          1   12  15.2      6      94
+
+Percentage of the requests served within a certain time (ms)
+  50%      6
+  66%      9
+  75%     12
+  80%     14
+  90%     27
+  95%     49
+  98%     70
+  99%     73
+ 100%     94 (longest request)
+--- Beban c=150 n=6000 ---
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 192.168.1.28 (be patient)
+Completed 600 requests
+Completed 1200 requests
+Completed 1800 requests
+Completed 2400 requests
+Completed 3000 requests
+Completed 3600 requests
+Completed 4200 requests
+Completed 4800 requests
+Completed 5400 requests
+Completed 6000 requests
+Finished 6000 requests
+
+
+Server Software:        
+Server Hostname:        192.168.1.28
+Server Port:            3001
+
+Document Path:          /health
+Document Length:        40 bytes
+
+Concurrency Level:      150
+Time taken for tests:   1.906 seconds
+Complete requests:      6000
+Failed requests:        0
+Keep-Alive requests:    6000
+Total transferred:      1650000 bytes
+HTML transferred:       240000 bytes
+Requests per second:    3148.03 [#/sec] (mean)
+Time per request:       47.649 [ms] (mean)
+Time per request:       0.318 [ms] (mean, across all concurrent requests)
+Transfer rate:          845.42 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.9      0       7
+Processing:     2   47 147.7     15    1535
+Waiting:        1   47 147.7     15    1535
+Total:          2   47 147.7     15    1541
+
+Percentage of the requests served within a certain time (ms)
+  50%     15
+  66%     29
+  75%     51
+  80%     65
+  90%     80
+  95%     86
+  98%    102
+  99%   1182
+ 100%   1541 (longest request)
