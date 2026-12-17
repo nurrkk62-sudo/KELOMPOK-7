@@ -1,0 +1,66 @@
+=== WAKTU MULAI (UTC) ===
+2026-12-17 17:15:45 UTC
+=== 1. KONDISI AWAL NODE & REPLIKA ===
+ID                            HOSTNAME            STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+41ah4rd1aaqrz2lr87yd9r0cz *   Nur-rahma-karyadi   Ready     Active         Leader           29.9.3
+kej4vmk65hangbzgmtjpl7qfr     worker-swarm        Ready     Active                          29.9.3
+ID             NAME                IMAGE                                NODE                DESIRED STATE   CURRENT STATE            ERROR     PORTS
+soxqigs7m5gm   tiket_tiket_app.1   192.168.1.28:5000/tiket-bioskop:v4   worker-swarm        Running         Running 30 minutes ago             
+tjm4z106i1nh   tiket_tiket_app.2   192.168.1.28:5000/tiket-bioskop:v4   Nur-rahma-karyadi   Running         Running 30 minutes ago             
+t4qo1jbggl68   tiket_tiket_app.3   192.168.1.28:5000/tiket-bioskop:v4   worker-swarm        Running         Running 31 minutes ago             
+=== 2. DRAIN worker-swarm ===
+worker-swarm
+ID                            HOSTNAME            STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+41ah4rd1aaqrz2lr87yd9r0cz *   Nur-rahma-karyadi   Ready     Active         Leader           29.9.3
+kej4vmk65hangbzgmtjpl7qfr     worker-swarm        Ready     Drain                           29.9.3
+=== 3. PANTAU MIGRASI REPLIKA KE MANAGER ===
+[17:15:47 | t=2s] Running di Manager=1, Worker=0
+[17:15:49 | t=4s] Running di Manager=1, Worker=0
+[17:15:51 | t=6s] Running di Manager=1, Worker=0
+[17:15:53 | t=8s] Running di Manager=1, Worker=0
+[17:15:56 | t=10s] Running di Manager=1, Worker=0
+[17:15:58 | t=12s] Running di Manager=1, Worker=0
+[17:16:00 | t=14s] Running di Manager=1, Worker=0
+[17:16:02 | t=16s] Running di Manager=1, Worker=0
+[17:16:04 | t=18s] Running di Manager=1, Worker=0
+[17:16:06 | t=20s] Running di Manager=1, Worker=0
+[17:16:08 | t=22s] Running di Manager=3, Worker=0
+Migrasi selesai: seluruh 3 replika Running di Nur-rahma-karyadi.
+ID             NAME                    IMAGE                                NODE                DESIRED STATE   CURRENT STATE                    ERROR                         PORTS
+yvtgd4bvnalg   tiket_tiket_app.1       192.168.1.28:5000/tiket-bioskop:v4   Nur-rahma-karyadi   Running         Running less than a second ago                                 
+soxqigs7m5gm    \_ tiket_tiket_app.1   192.168.1.28:5000/tiket-bioskop:v4   worker-swarm        Shutdown        Shutdown 6 seconds ago                                         
+d2jqeu24auzx    \_ tiket_tiket_app.1   192.168.1.28:5000/tiket-bioskop:v3   Nur-rahma-karyadi   Shutdown        Shutdown 31 minutes ago                                        
+ois1l8wec4bu    \_ tiket_tiket_app.1   192.168.1.28:5000/tiket-bioskop:v3   Nur-rahma-karyadi   Shutdown        Shutdown 42 minutes ago                                        
+6f4nrx7dfnum    \_ tiket_tiket_app.1   192.168.1.28:5000/tiket-bioskop:v3   worker-swarm        Shutdown        Failed 42 minutes ago            "task: non-zero exit (255)"   
+tjm4z106i1nh   tiket_tiket_app.2       192.168.1.28:5000/tiket-bioskop:v4   Nur-rahma-karyadi   Running         Running 31 minutes ago                                         
+rdwxe4h9jiia    \_ tiket_tiket_app.2   192.168.1.28:5000/tiket-bioskop:v3   Nur-rahma-karyadi   Shutdown        Shutdown 30 minutes ago                                        
+pxqgbclnp70z    \_ tiket_tiket_app.2   192.168.1.28:5000/tiket-bioskop:v3   Nur-rahma-karyadi   Shutdown        Shutdown 42 minutes ago                                        
+z4jkvblqg08p    \_ tiket_tiket_app.2   192.168.1.28:5000/tiket-bioskop:v3   worker-swarm        Shutdown        Shutdown 42 minutes ago                                        
+n931juqly5oe    \_ tiket_tiket_app.2   192.168.1.28:5000/tiket-bioskop:v2   Nur-rahma-karyadi   Shutdown        Shutdown 49 minutes ago                                        
+til4780r707w   tiket_tiket_app.3       192.168.1.28:5000/tiket-bioskop:v4   Nur-rahma-karyadi   Running         Running 1 second ago                                           
+=== 4. CEK NON-ROOT DI DALAM CONTAINER ===
+Container ID: 4d5f03021fd2
+uid=1000(node) gid=1000(node) groups=1000(node)
+node
+drwxr-xr-x    1 root     root          4096 Dec 17 16:44 /app
+drwxr-xr-x    2 node     node          4096 Dec 17 14:53 /app/data-app
+Spec User di service:
+""
+=== 5. KEMBALIKAN worker-swarm KE ACTIVE ===
+worker-swarm
+ID                            HOSTNAME            STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+41ah4rd1aaqrz2lr87yd9r0cz *   Nur-rahma-karyadi   Ready     Active         Leader           29.9.3
+kej4vmk65hangbzgmtjpl7qfr     worker-swarm        Ready     Active                          29.9.3
+=== 6. STATUS SERVICE & ENDPOINT ===
+ID             NAME                MODE         REPLICAS   IMAGE                                PORTS
+1c69sgj6okj8   tiket_init-bucket   replicated   0/1        192.168.1.28:5000/tiket-bioskop:v4   
+cmt3nrc8c47r   tiket_rustfs        replicated   1/1        rustfs/rustfs:latest                 *:9000-9001->9000-9001/tcp
+fpuh7y2ub7cq   tiket_tiket_app     replicated   3/3        192.168.1.28:5000/tiket-bioskop:v4   *:3001->3001/tcp
+{"status":"ok","replika":"981100318be7"}
+=== RINGKASAN PROBE /health SELAMA DRAIN NODE ===
+Total request : 267
+Sukses (200)  : 267
+Gagal         : 0
+Avg latency   : 2.47 ms
+Max latency   : 6.46 ms
+Replika unik  : 5 -> ['1fddad2686d4', '4d5f03021fd2', '74cbba11d13b', '8e7973f1aa44', '981100318be7']

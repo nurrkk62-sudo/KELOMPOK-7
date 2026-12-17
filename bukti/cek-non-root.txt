@@ -1,0 +1,8 @@
+=== 4. CEK NON-ROOT DI DALAM CONTAINER ===
+Container ID: 4d5f03021fd2
+uid=1000(node) gid=1000(node) groups=1000(node)
+node
+drwxr-xr-x    1 root     root          4096 Dec 17 16:44 /app
+drwxr-xr-x    2 node     node          4096 Dec 17 14:53 /app/data-app
+Spec User di service:
+""
