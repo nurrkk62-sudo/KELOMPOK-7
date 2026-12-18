@@ -75,3 +75,5 @@ docker exec -e NODE_NO_WARNINGS=1 "$CID" node -e 'const fs=require("fs"),{S3Clie
 - Menghapus ketergantungan `.env`: kredensial S3 (`rustfs_access_v2`, `rustfs_secret_v2`) dan `session_secret` dibaca dari `/run/secrets/*` (`lib/storage.js`, `lib/auth.js`).
 - Menghindari bentrok ID nota antar-replika dengan akhiran UUID acak (`server.js`: `TKT-<timestamp>-<randomUUID().slice(0, 6)>`).
 - Menghapus file `.env` dari pelacakan Git dan memastikan masuk `.gitignore` serta `.dockerignore`.
+
+- **Video Demo (maks. 3 menit):** https://drive.google.com/file/d/1lnyLE6HEXgilrZh1_QDpoLuJf8ibIchM/view?usp=sharing
