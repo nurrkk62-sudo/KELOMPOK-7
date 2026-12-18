@@ -1,0 +1,29 @@
+bukti/:
+total 60K
+drwxrwxr-x 2 nur017 nur017 4.0K Dec 17 17:08 anggota3
+-rw-rw-r-- 1 nur017 nur017 8.9K Dec 17 19:10 bug-log.md
+-rw-rw-r-- 1 nur017 nur017 2.8K Dec 17 18:55 bukti-replika-nota.txt
+-rw-rw-r-- 1 nur017 nur017  281 Dec 17 17:16 cek-non-root.txt
+drwxrwxr-x 2 nur017 nur017 4.0K Dec 18 01:25 data-uji
+-rw-rw-r-- 1 nur017 nur017  305 Dec 17 17:08 docker-node-ls.txt
+-rw-rw-r-- 1 nur017 nur017  349 Dec 17 17:10 docker-secret-ls.txt
+-rw-rw-r-- 1 nur017 nur017 6.4K Dec 17 19:03 grafik-stress-3x3.svg
+-rw-rw-r-- 1 nur017 nur017   18 Dec 17 17:08 label-manager.txt
+-rw-rw-r-- 1 nur017 nur017 1.1K Dec 17 17:08 overlay-tiket-net.json
+-rw-rw-r-- 1 nur017 nur017 2.8K Dec 17 18:54 ringkasan-kill-node.txt
+-rw-rw-r-- 1 nur017 nur017 1.1K Dec 17 17:08 ufw-manager.txt
+
+bukti/anggota3/:
+total 32K
+-rw-rw-r-- 1 nur017 nur017 8.7K Dec 17 17:08 hasil-300.log
+-rw-rw-r-- 1 nur017 nur017   66 Dec 17 17:08 ringkasan-300.txt
+-rw-rw-r-- 1 nur017 nur017 2.8K Dec 17 17:08 rolling-update.txt
+-rw-rw-r-- 1 nur017 nur017 2.7K Dec 17 17:08 self-healing.txt
+-rw-rw-r-- 1 nur017 nur017 1.4K Dec 17 17:08 stats-manager.txt
+-rwxrwxr-x 1 nur017 nur017  646 Dec 17 17:08 stress-300.sh
+
+bukti/data-uji/:
+total 8.0K
+-rw-rw-r-- 1 nur017 nur017   0 Dec 18 01:25 MANIFEST.txt
+-rw-rw-r-- 1 nur017 nur017 221 Dec 18 01:25 sample_orders.json
+-rwxrwxr-x 1 nur017 nur017 615 Dec 18 01:25 smoke_test.sh

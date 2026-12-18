@@ -77,3 +77,10 @@ docker exec -e NODE_NO_WARNINGS=1 "$CID" node -e 'const fs=require("fs"),{S3Clie
 - Menghapus file `.env` dari pelacakan Git dan memastikan masuk `.gitignore` serta `.dockerignore`.
 
 - **Video Demo (maks. 3 menit):** https://drive.google.com/file/d/1lnyLE6HEXgilrZh1_QDpoLuJf8ibIchM/view?usp=sharing
+
+## Akses Uji Asisten & Cadangan Demo
+- Aplikasi: `http://10.149.68.164:3001` (health: `/health`, catatan: `10.149.x.x` IP privat; gunakan jalur VPN/Tailscale/jaringan yang diberikan)
+- RustFS S3 / Bucket: `http://10.149.68.164:9000` (bucket: `tiket-nota`) | Console: `http://10.149.68.164:9001`
+- Akun uji: `admin` / `admin123` dan `user` / `user123`
+- Video demo (maks. 3 menit): https://drive.google.com/file/d/1lnyLE6HEXgilrZh1_QDpoLuJf8ibIchM/view?usp=sharing
+- Data uji siap pakai: `bukti/data-uji/sample_orders.json` & `bukti/data-uji/smoke_test.sh`
